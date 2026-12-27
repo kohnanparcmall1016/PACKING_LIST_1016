@@ -5,5 +5,22 @@
 .b{background:#fff;border:1px solid #e1e7f2;border-top:4px solid #e8082c;border-radius:14px;padding:26px 22px;margin:16px;max-width:420px;text-align:center}
 h1{margin:0 0 8px;color:#0039a6;font-size:22px}p{margin:0 0 18px;color:#465364}a{display:inline-block;background:#0039a6;color:#fff;font-weight:700;text-decoration:none;padding:11px 24px;border-radius:22px}</style></head>
 <body><div class="b"><h1>App này đã ngừng dùng</h1><p id="t">Kiểm kê tháng 12/2026 đã xong, Input List và Packing List không còn dùng nữa.</p><a href="https://kohnanparcmall1016.github.io/">Về app Kohnan 1016</a></div>
-<!--DON-->
+<script>
+// Dọn dữ liệu 2 app cũ trên máy này (chị duyệt 28/12/2026). App nào còn số chưa gửi lên máy chủ thì giữ nguyên app đó.
+(function(){
+ var ls;try{ls=localStorage;}catch(e){return;}
+ function doc(k){try{return JSON.parse(ls.getItem(k)||'null');}catch(e){return null;}}
+ function co(o){return !!o&&Object.keys(o).length>0;}
+ function xoa(re){Object.keys(ls).forEach(function(k){if(re.test(k))ls.removeItem(k);});}
+ function db(n){try{indexedDB.deleteDatabase(n);}catch(e){}}
+ var il=doc('kk1016_202612_ipl'),dr=doc('pl1016_draft');
+ var giuIL=co(il&&il.pending),giuPK=co(doc('pl1016_db_p'))||!!(dr&&dr.i&&dr.i.length);
+ try{
+  if(!giuIL){xoa(/^(kk1016_|kipl_help$|k1016_an_cai_il$)/);db('kk1016_hanghoa');}
+  if(!giuPK){xoa(/^(pl1016_|k1016_an_cai_pk$)/);db('pl1016');}
+  if(!giuIL&&!giuPK)xoa(/^kipl_/);
+ }catch(e){}
+ if(giuIL||giuPK)document.getElementById('t').textContent='Máy này còn số '+(giuIL?'Input List':'')+(giuIL&&giuPK?' và ':'')+(giuPK?'Packing List':'')+' chưa gửi lên máy chủ nên chưa xoá. Vui lòng báo chị Ngân.';
+})();
+</script>
 </body></html>
